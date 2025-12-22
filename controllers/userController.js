@@ -1,6 +1,6 @@
-const User = require('../models/userModel.js')
+const User = require('../models/userModel')
 
- const getAllUser = async(req,res)=>{
+ exports.getAllUser = async(req,res)=>{
   try {
       const users = await User.find()
 
@@ -17,6 +17,20 @@ const User = require('../models/userModel.js')
   }
 }
 
+exports.createUser = async(req,res)=>{
+    try {
+        const newUser = await User.create(req.body)
+        res.status(201).json({
+          status: 'Success',
+          data: {
+            user: newUser
+            }
+    })
+    } catch (error) {
+        console.log("error", error);
+        
+    }
+}
 
 
-module.exports = getAllUser
+
