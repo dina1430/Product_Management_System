@@ -53,4 +53,29 @@ exports.getUser = async (req,res)=>{
     }
 }
 
+exports.updateUser = async(req,res)=>{
+    try {
+        const updateUser = await User.findByIdAndUpdate(req.params.id,req.body,{
+            new: true,
+            runValidators: true
+        })
+        if(!updateUser){
+            res.status(404).json({
+                message: 'A user is not found'
+            })
+        }
+
+        res.status(200).json({
+            status: 'Success',
+            data: {
+                updateUser
+            }
+        })
+    } catch (error) {
+        res.status(500).json({
+            error: error.message
+        })
+    }
+}
+
 
