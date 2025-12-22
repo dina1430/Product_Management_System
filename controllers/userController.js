@@ -32,5 +32,25 @@ exports.createUser = async(req,res)=>{
     }
 }
 
+exports.getUser = async (req,res)=>{
+    try {
+        console.log(req.params.id);
+        
+        const user = await User.findById(req.params.id)
+        res.status(200).json({
+            status: 'Success',
+            data: {
+                user
+            }
+        })
+    } catch (error) {
+        res.status(500).json({
+            error: error.message
+            
+        })
+        console.log("error", error);
+        
+    }
+}
 
 
