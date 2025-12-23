@@ -43,6 +43,7 @@ const userSchema = mongoose.Schema({
 })
 //routes /api/users -> controller -> model
 
+//middleware
 userSchema.pre('save', async function(){
     if(!this.isModified('password')) return;
 
@@ -51,6 +52,11 @@ userSchema.pre('save', async function(){
     this.passwordConfirm = undefined
   
 })
+
+//instance method that can work everywhere in the code
+userSchema.methods.correctPassword = async function(candidatePasword, userPassword){
+    return await bcrypt.compare(candidatePasword, userPassword)
+}
 
 const User = mongoose.model('User', userSchema)
 module.exports = User

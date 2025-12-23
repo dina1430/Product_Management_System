@@ -22,3 +22,33 @@ exports.signup = async (req,res)=>{
         }
     })
 }
+
+exports.login = async (req,res)=>{
+    const {email, password} = req.body
+    
+    //checks if the email and password are provided
+    if(!email || !password){
+        return res.status(400).json({
+            message: 'please provide email and password'
+        })
+    }
+
+    const user = await User.findOne({email}).select('+password')
+
+    const correct = await user.correctPassword(password, user.password)
+   
+    if(!user || !correct){
+        return res.status(401).json({
+            message: "Incorrect email or password"
+        })
+    }
+
+    token = jwt.sign({id:user._id}, process.env.JWT_SECRET,{
+        expiresIn: process.env.jWT_EXPIRES_IN
+    })
+
+    res.status(200).json({
+        status: 'Success',
+        token
+    })
+}
