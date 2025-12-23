@@ -1,3 +1,4 @@
+const jwt = require('jsonwebtoken')
 const User = require('../models/userModel')
 
 exports.signup = async (req,res)=>{
@@ -9,8 +10,13 @@ exports.signup = async (req,res)=>{
         phone: req.body.phone
     })
 
+    const token = jwt.sign({id:newUser._id}, process.env.JWT_SECRET, {
+        expiresIn: process.env.jWT_EXPIRES_IN
+    })
+
     res.status(201).json({
         status: 'Success',
+        token,
         data: {
             newUser
         }
