@@ -30,7 +30,13 @@ const userSchema = mongoose.Schema({
     },
     passwordConfirm: {
         type: String,
-        required: [true, 'Please confirm a password']
+        required: [true, 'Please confirm a password'],
+        validate: {
+            validator: function (el){
+                return el === this.password
+            },
+            message: 'Passwords are not same'
+        }
     }
 
 })
