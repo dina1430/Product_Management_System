@@ -1,5 +1,6 @@
 const mongoose = require('mongoose')
 const validator = require('validator')
+const bcrypt = require('bcryptjs')
 const userSchema = mongoose.Schema({
     name: {
         type: String,
@@ -41,6 +42,15 @@ const userSchema = mongoose.Schema({
 
 })
 //routes /api/users -> controller -> model
+
+userSchema.pre('save', async function(){
+    if(!this.isModified('password')) return;
+
+    this.password = await bcrypt.hash(this.password, 12)
+
+    this.passwordConfirm = undefined
+  
+})
 
 const User = mongoose.model('User', userSchema)
 module.exports = User
