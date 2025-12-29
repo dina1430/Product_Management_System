@@ -1,6 +1,10 @@
-
+const { log } = require('console')
+const jwt = require('jsonwebtoken')
+const {promisify} = require('util')
+const User = require('../models/userModel')
 exports.protect = async (req,res,next)=>{
-    let token
+  try {
+      let token
     //get the token
     if(req.headers.authorization && req.headers.authorization.startsWith('Bearer')){
          token = req.headers.authorization.split(' ')[1]
@@ -11,6 +15,17 @@ exports.protect = async (req,res,next)=>{
             message: 'You are not logged in Please log in to get access'
         })
     }
+
+    //verify the token and create test jwt 
+    const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET)
+    log(decoded )
+
+  
     next()
+  } catch (error) {
+    res.status(500).json({
+        message: "Something went wrong"
+    })
+  }
 
 }
