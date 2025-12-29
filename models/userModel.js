@@ -38,7 +38,8 @@ const userSchema = mongoose.Schema({
             },
             message: 'Passwords are not same'
         }
-    }
+    },
+    passwordChangeAt: Date
 
 })
 //routes /api/users -> controller -> model
@@ -56,6 +57,19 @@ userSchema.pre('save', async function(){
 //instance method that can work everywhere in the code
 userSchema.methods.correctPassword = async function(candidatePasword, userPassword){
     return await bcrypt.compare(candidatePasword, userPassword)
+}
+
+//instance for checking if the password is changed
+userSchema.methods.changedPasswordAfter = function(JWTTimestamp){
+
+    if(this.passwordChangeAt){
+        const changedTimestamp = parseInt( this.passwordChangeAt.getTime() / 1000, 10)
+
+        console.log(changedTimestamp, JWTTimestamp);
+        return JWTTimestamp < changedTimestamp // 100 < 200
+    }
+
+    return false
 }
 
 const User = mongoose.model('User', userSchema)

@@ -26,6 +26,14 @@ exports.protect = async (req,res,next)=>{
             message: "The User belonging to this token does no longer exist"
         })
     }
+
+    //check if the user has changed after the token
+    if(freshUser.changedPasswordAfter(decoded.iat)){
+        return res.status(401).json({
+            message: "User recently change his password please log in again"
+        })
+    }
+
     next()
   } catch (error) {
     res.status(500).json({

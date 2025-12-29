@@ -7,7 +7,8 @@ exports.signup = async (req,res)=>{
         email: req.body.email,
         password: req.body.password,
         passwordConfirm: req.body.passwordConfirm,
-        phone: req.body.phone
+        phone: req.body.phone,
+        passwordChangeAt: req.body.passwordChangeAt
     })
 
     const token = jwt.sign({id:newUser._id}, process.env.JWT_SECRET, {
