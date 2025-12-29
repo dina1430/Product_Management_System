@@ -20,7 +20,12 @@ exports.protect = async (req,res,next)=>{
     const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET)
     log(decoded )
 
-  
+    const freshUser = await User.findById(decoded.id)
+    if(!freshUser){
+        return res.status(401).json({
+            message: "The User belonging to this token does no longer exist"
+        })
+    }
     next()
   } catch (error) {
     res.status(500).json({
