@@ -2,6 +2,7 @@
 const express = require('express')
 const app = express()
 const userRoutes = require('./routes/userRoutes.js')
+const productRoutes = require('./routes/productRoutes.js')
 const morgan = require('morgan')
 
 app.use(express.json())
@@ -13,7 +14,7 @@ app.use((req,res,next)=>{ // custom middleware
 })
 
 app.use('/api/users', userRoutes)
-
+app.use('/api/products', productRoutes)
   
 
 
