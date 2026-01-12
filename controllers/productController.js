@@ -41,3 +41,18 @@ exports.getProduct = async(req,res)=> {
         }
     })
 }
+
+exports.updateProduct = async(req, res)=> {
+    const updateProduct = await Product.findByIdAndUpdate(req.params.id, req.body)
+
+    if(!updateProduct){
+        return res.status(404).json({message: 'A Product is not found'})
+    }
+
+    return res.status(200).json({
+        status: 'Success',
+        data: {
+            updateProduct
+        }
+    })
+}
