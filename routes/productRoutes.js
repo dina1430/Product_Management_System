@@ -1,5 +1,5 @@
 const express = require('express')
-const { getAllProducts, createProduct, getProduct, updateProduct } = require('../controllers/productController')
+const { getAllProducts, createProduct, getProduct, updateProduct, deleteProduct } = require('../controllers/productController')
 const { getUser } = require('../controllers/userController')
 const router = express.Router()
 
@@ -11,5 +11,5 @@ router.route('/')
 router.route('/:id')
 .get(getProduct)
 .patch(updateProduct)
-
+.delete(deleteProduct)
 module.exports = router

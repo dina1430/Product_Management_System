@@ -56,3 +56,16 @@ exports.updateProduct = async(req, res)=> {
         }
     })
 }
+
+exports.deleteProduct = async(req,res)=>{
+    const deleteProduct = await Product.findByIdAndDelete(req.params.id)
+
+    if(!deleteProduct){
+        return res.status(404).json({message: 'A Product is not found'})
+    }
+
+    return res.status(204).json({
+        status: 'Success',
+        data: null
+    })
+}
