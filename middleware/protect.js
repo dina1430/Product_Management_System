@@ -1,4 +1,3 @@
-const { log } = require('console')
 const jwt = require('jsonwebtoken')
 const {promisify} = require('util')
 const User = require('../models/userModel')
@@ -34,8 +33,11 @@ exports.protect = async (req,res,next)=>{
         })
     }
 
+    req.user = freshUser
     next()
   } catch (error) {
+    console.log(error);
+    
     res.status(500).json({
         message: "Something went wrong"
     })

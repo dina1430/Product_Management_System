@@ -2,7 +2,7 @@ const User = require('../models/userModel')
 
  exports.getAllUser = async(req,res)=>{
   try {
-      const users = await User.find()
+      const users = await User.find() //routes -> middleware(optional) -> controller -> model
 
     res.status(200).json({
         status: 'success',
@@ -16,6 +16,8 @@ const User = require('../models/userModel')
     
   }
 }
+
+
 
 exports.createUser = async(req,res)=>{
     try {
@@ -55,7 +57,7 @@ exports.getUser = async (req,res)=>{
 
 exports.updateUser = async(req,res)=>{
     try {
-        const updateUser = await User.findByIdAndUpdate(req.params.id,req.body,{
+        const updateUser = await User.findByIdAndUpdate(req.params.id,req.body,{ 
             new: true,
             runValidators: true
         })
@@ -80,7 +82,7 @@ exports.updateUser = async(req,res)=>{
 
 exports.deleteUser = async (req,res)=>{
     try {
-        const deleteUser = await User.findByIdAndDelete(req.params.id)
+        const deleteUser = await User.findByIdAndDelete(req.params.id) 
 
         if(!deleteUser){
             res.status(404).json({
