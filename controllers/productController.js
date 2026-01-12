@@ -11,3 +11,21 @@ exports.getAllProducts = async(req,res)=>{
         }
     })
 }
+exports.createProduct = async(req, res) => {
+    const product = {
+        name: req.body.name,
+        price: req.body.price,
+        stock: req.body.stock,
+        description: req.body.description,
+        isActive: req.body.isActive
+    }
+
+    const newProduct = await Product.create(product)
+
+    return res.status(201).json({
+        status: "Success",
+        data: {
+            newProduct
+        }
+    })
+}
